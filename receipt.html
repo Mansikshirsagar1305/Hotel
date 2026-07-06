@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Receipt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Receipt Card */
+.receipt {
+    background: #ffffff;
+    width: 340px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+.receipt h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Divider */
+.line {
+    border-bottom: 1px dashed #aaa;
+    margin: 12px 0;
+}
+
+/* Row */
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+/* Total */
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.print {
+    background: #3498db;
+}
+
+.print:hover {
+    background: #2c80b4;
+}
+
+.back {
+    background: #e74c3c;
+}
+
+.back:hover {
+    background: #c0392b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="receipt">
+    <h2>🍽 Food Receipt</h2>
+
+    <div class="line"></div>
+
+    <div class="row">
+        <span>Item:</span>
+        <span id="item"></span>
+    </div>
+
+    <div class="row">
+        <span>Price:</span>
+        <span>₹<span id="price"></span></span>
+    </div>
+
+    <div class="row">
+        <span>Quantity:</span>
+        <span id="qty"></span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="row total">
+        <span>Total:</span>
+        <span>₹<span id="total"></span></span>
+    </div>
+
+    <div class="footer">
+        Thank you for your order ❤️
+        <br>
+        <small id="dateTime"></small>
+    </div>
+
+    <button class="print" onclick="window.print()">🖨 Print</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<script>
+// ✅ Get data from URL
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("item").innerText = params.get("name");
+document.getElementById("price").innerText = params.get("price");
+document.getElementById("qty").innerText = params.get("qty");
+document.getElementById("total").innerText = params.get("total");
+
+// ✅ Show date & time
+document.getElementById("dateTime").innerText = new Date().toLocaleString();
+
+// Back button
+function goBack() {
+    window.location.href = "menu.php";
+}
+</script>
+
+</body>
+</html>

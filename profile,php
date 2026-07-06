@@ -1,0 +1,19 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<h2>User Profile</h2>
+
+<p><b>ID:</b> <?php echo $_SESSION['user_id']; ?></p>
+<p><b>Name:</b> <?php echo $_SESSION['user_name']; ?></p>
+<p><b>Email:</b> <?php echo $_SESSION['user_email']; ?></p>
+
+<br>
+
+<a href="menu.html">Go to Food Menu</a> |
+<a href="logout.php">Logout</a>

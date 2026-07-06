@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Login & Sign Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ================= CSS ================= -->
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:  #0f2453 ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #fff;
+    width: 900px;
+    max-width: 95%;
+    display: flex;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.form-box {
+    width: 50%;
+    padding: 40px;
+}
+
+.signup {
+    background: #f2f2f2;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #000;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffd600;
+    border-color: #ffd600;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .form-box {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HTML ================= -->
+<div class="container">
+
+    <!-- LOGIN -->
+    <div class="form-box">
+        <h2>🍽️ Login</h2>
+        <p class="subtitle">Welcome back</p>
+
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="form-box signup">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join our restaurant</p>
+
+        <form id="signupForm">
+            <label>Full Name</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" id="signupEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="signupPassword" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+// SIGN UP
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    localStorage.setItem("userEmail", signupEmail.value);
+    localStorage.setItem("userPassword", signupPassword.value);
+
+    alert("Sign Up Successful! Please Login.");
+});
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const storedEmail = localStorage.getItem("userEmail");
+    const storedPassword = localStorage.getItem("userPassword");
+
+    if (
+        loginEmail.value === storedEmail &&
+        loginPassword.value === storedPassword
+    ) {
+        alert("Login Successful! Redirecting to Menu...");
+        window.location.href = "menu.php"; // Menu page
+    } else {
+        alert("Invalid Email or Password");
+    }
+});
+</script>
+
+</body>
+</html>

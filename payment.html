@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scan & Pay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+/* QR Image */
+.qr img {
+    width: 200px;
+    height: 200px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+/* Amount */
+.amount {
+    font-size: 20px;
+    font-weight: bold;
+    color: green;
+    margin: 10px 0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #219150;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>📱 Scan & Pay</h2>
+
+    <p>Scan this QR using any UPI app</p>
+
+    <div class="qr">
+        <!-- 🔥 PUT YOUR QR IMAGE HERE -->
+        <img src="images/qr.jpeg" alt="QR Code">
+    </div>
+
+    <p><b>Item:</b> <span id="itemName"></span></p>
+    <div class="amount">
+        Amount: ₹<span id="total"></span>
+    </div>
+
+
+    <button onclick="paymentDone()">I Have Paid</button>
+</div>
+
+<script>
+// ✅ Get data from URL
+const params = new URLSearchParams(window.location.search);
+
+const item = params.get("name");
+const price = Number(params.get("price"));
+const qty = Number(params.get("qty"));
+const total = Number(params.get("total"));
+
+// ❌ If data missing
+if (!item || !price || !qty || !total) {
+    alert("Invalid order! Please order again.");
+    window.location.href = "menu.php";
+}
+
+// ✅ Show dynamic data
+document.getElementById("total").innerText = total;
+
+// Optional: show item also
+// document.getElementById("item").innerText = item;
+
+// ✅ Payment Done
+function paymentDone() {
+    // Simulate payment verification
+    const confirmPay = confirm(`Confirm payment of ₹${total}?`);
+
+    if (confirmPay) {
+        alert("Payment Successful ✅");
+
+        // Redirect to receipt with SAME data
+        window.location.href = `receipt.html?name=${item}&price=${price}&qty=${qty}&total=${total}`;
+    }
+    document.getElementById("itemName").innerText = item;
+}
+</script>
+</body>
+</html>

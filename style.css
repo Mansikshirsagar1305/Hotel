@@ -1,0 +1,72 @@
+body {
+    font-family: Arial;
+    background: #0d1b4c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 800px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.box {
+    flex: 1;
+    padding: 30px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.profile-box {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: right;
+    font-size: 14px;
+}
+
+.profile-box p {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.profile-box a {
+    text-decoration: none;
+    color: white;
+    background: #0f2453;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.profile-box a:hover {
+    background: #ffd600;
+    color: black;
+}
